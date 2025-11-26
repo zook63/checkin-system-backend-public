@@ -48,3 +48,34 @@ class UserRead(BaseModel):
     created_at: datetime
 
     model_config = {"from_attributes": True}
+
+
+# ---- Schedules ----
+class ScheduleCreate(BaseModel):
+    employee_id: int
+    title: str
+    patient: Optional[str] = None
+    notes: str = ""
+    start: datetime
+    end: datetime
+
+
+class ScheduleUpdate(BaseModel):
+    title: Optional[str] = None
+    patient: Optional[str] = None
+    notes: Optional[str] = None
+    start: Optional[datetime] = None
+    end: Optional[datetime] = None
+
+
+class ScheduleRead(BaseModel):
+    id: int
+    employee_id: int
+    title: str
+    patient: Optional[str] = None
+    notes: str
+    start: datetime
+    end: datetime
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
