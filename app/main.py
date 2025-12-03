@@ -4,7 +4,7 @@ from fastapi import FastAPI
 
 from .config import settings
 from .database import init_db
-from .routers import auth, users
+from .routers import auth, schedules, users
 from .seed import seed_demo
 
 
@@ -25,6 +25,7 @@ app = FastAPI(
 
 app.include_router(auth.router)
 app.include_router(users.router)
+app.include_router(schedules.router)
 
 
 @app.get("/health", tags=["health"])
