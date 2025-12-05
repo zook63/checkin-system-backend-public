@@ -33,3 +33,11 @@ class Schedule(SQLModel, table=True):
     start: datetime
     end: datetime
     created_at: datetime = Field(default_factory=_utcnow)
+
+
+class Checkin(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    employee_id: int = Field(foreign_key="user.id", index=True)
+    check_in: datetime = Field(default_factory=_utcnow)
+    check_out: Optional[datetime] = None
+    created_at: datetime = Field(default_factory=_utcnow)
