@@ -79,3 +79,17 @@ class ScheduleRead(BaseModel):
     created_at: datetime
 
     model_config = {"from_attributes": True}
+
+
+# ---- Check-ins ----
+class CheckinCreate(BaseModel):
+    employee_id: Optional[int] = None
+
+
+class CheckinRead(BaseModel):
+    id: int
+    employee_id: int
+    check_in: datetime
+    check_out: Optional[datetime] = None
+
+    model_config = {"from_attributes": True}
