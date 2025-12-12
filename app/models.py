@@ -41,3 +41,11 @@ class Checkin(SQLModel, table=True):
     check_in: datetime = Field(default_factory=_utcnow)
     check_out: Optional[datetime] = None
     created_at: datetime = Field(default_factory=_utcnow)
+
+
+class Activity(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    type: str
+    message: str
+    employee_id: Optional[int] = Field(default=None, foreign_key="user.id")
+    at: datetime = Field(default_factory=_utcnow)
