@@ -37,3 +37,7 @@ def find_schedule_conflict(
         if ranges_overlap(start, end, s.start, s.end):
             return s
     return None
+
+
+def minutes_between(start: datetime, end: datetime) -> int:
+    return max(0, int((end - start).total_seconds() // 60))
