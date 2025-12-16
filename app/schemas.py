@@ -93,3 +93,24 @@ class CheckinRead(BaseModel):
     check_out: Optional[datetime] = None
 
     model_config = {"from_attributes": True}
+
+
+# ---- Reports ----
+class EmployeeSummary(BaseModel):
+    employee_id: int
+    name: str
+    scheduled_minutes: int
+    checkin_count: int
+    worked_minutes: int
+
+
+class DailyPoint(BaseModel):
+    date: str
+    checkins: int
+    scheduled_minutes: int
+
+
+class ReportSummary(BaseModel):
+    range_days: int
+    employees: list[EmployeeSummary]
+    daily: list[DailyPoint]
